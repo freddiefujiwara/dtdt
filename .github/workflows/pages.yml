@@ -27,8 +27,9 @@ jobs:
 
       - name: Generate OGP image from GAS JSON
         run: |
-          JSON_RESPONSE=$(curl -L -s "https://script.google.com/macros/s/AKfycbzbMAKxkzHlwN8SY7ygJA34xYESMNNdkGNt8vv1XMcZSksgHsUwOxCCdP-wgg6fv7M/exec?t=dtdt%20%7C%20A%20test%20case%20generator%20from%20decision%20tables")
-          echo $JSON_RESPONSE | jq -r '.png' | base64 -d > ./ogp.png
+          JSON_RESPONSE=$(curl -L -s "https://script.google.com/macros/s/AKfycbzbMAKxkzHlwN8SY7ygJA34xYESMNNdkGNt8vv1XMcZSksgHsUwOxCCdP-wgg6fv7M/exec?t=dtdt%20%7C%20A%20test%20case%20generator%20from%20decision%20tables&format=url")
+          url=$(echo "$JSON_RESPONSE" | jq -er '.url')
+          curl -fsSL "$url" -o ./ogp.png
           ls -lh ./ogp.png
 
       - name: Build with Jekyll
